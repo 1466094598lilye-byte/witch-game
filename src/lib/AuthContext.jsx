@@ -1,8 +1,4 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-// Electron环境下不需要Base44 API，移除相关导入
-// import { base44 } from '@/api/base44Client';
-// import { appParams } from '@/lib/app-params';
-// import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
 
 const AuthContext = createContext();
 
@@ -28,9 +24,8 @@ export const AuthProvider = ({ children }) => {
       window.location.protocol === 'file:'
     );
     
-    // Electron环境下完全跳过Base44 API检查
+    // Electron环境下跳过认证检查
     if (isElectron) {
-      console.log('Electron环境 detected，跳过所有Base44 API调用');
       setIsLoadingPublicSettings(false);
       setIsLoadingAuth(false);
       setIsAuthenticated(false); // Electron环境下不需要认证
@@ -42,8 +37,7 @@ export const AuthProvider = ({ children }) => {
       setIsLoadingPublicSettings(true);
       setAuthError(null);
       
-      // 如果不在Electron环境，尝试使用Base44 API（但通常不会执行到这里）
-      // 为了安全，直接设置为完成状态
+      // Web环境下直接设置为完成状态
       setIsLoadingPublicSettings(false);
       setIsLoadingAuth(false);
       setIsAuthenticated(false);

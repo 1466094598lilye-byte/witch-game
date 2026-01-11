@@ -1,7 +1,4 @@
 import { useLocation } from 'react-router-dom';
-// Electron环境下不需要Base44 API
-// import { base44 } from '@/api/base44Client';
-// import { useQuery } from '@tanstack/react-query';
 
 
 export default function PageNotFound({}) {
