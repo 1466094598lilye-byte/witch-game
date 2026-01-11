@@ -1,0 +1,9 @@
+# 依赖
+node_modules/
+
+# 打包文件 (太大)
+witch-game dmg/
+
+# 系统文件
+.DS_Store
+*.log
